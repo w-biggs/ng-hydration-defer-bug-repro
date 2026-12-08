@@ -1,12 +1,13 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, signal, viewChild } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { ChildComponent } from './child';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [ChildComponent, NgTemplateOutlet],
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('ng-hydration-defer-bug-repro');
+  show = signal(true);
+  outside = viewChild('outside');
 }
